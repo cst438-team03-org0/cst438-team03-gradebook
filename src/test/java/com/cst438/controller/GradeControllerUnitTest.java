@@ -154,4 +154,36 @@ public class GradeControllerUnitTest {
         assertEquals(90, updated.getScore());
     }
 
+    // Test that a student non-instructor cannot access the instructor-only
+    // getAssignmentGrades endpoint, and is rejected with FORBIDDEN
+    @Test
+    public void testGetAssignmentGrades_StudentForbidden() {
+        // login as sam, a student
+        EntityExchangeResult<LoginDTO> login_dto = client.get().uri("/login")
+                .headers(headers -> headers.setBasicAuth("sam@csumb.edu", "sam"))
+                .exchange()
+                .expectStatus().isOk()
+                .expectBody(LoginDTO.class).returnResult();
+
+        String studentJwt = login_dto.getResponseBody().jwt();
+        assertNotNull(studentJwt);
+
+        // get the existing section, create an assignment
+        Section section = sectionRepository.findById(1).orElse(null);
+        assertNotNull(section);
+
+        Assignment assignment = new Assignment();
+        assignment.setTitle("Homework 1");
+        assignment.setSection(section);
+        assignment.setDueDate(Date.valueOf("2026-10-01"));
+        assignmentRepository.save(assignment);
+
+        // attempt to call the endpoint as a student, expect FORBIDDEN
+        client.get()
+                .uri("/assignments/{assignmentId}/grades", assignment.getAssignmentId())
+                .headers(headers -> headers.setBearerAuth(studentJwt))
+                .exchange()
+                .expectStatus().isForbidden();
+    }
+
 }
