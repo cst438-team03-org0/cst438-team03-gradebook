@@ -7,9 +7,9 @@ insert into term (term_id, tyear, semester, add_date, add_deadline, drop_deadlin
 (14, 2027, 'Fall',   '2027-04-01', '2027-09-30', '2027-09-30', '2027-08-20', '2027-12-17');
 
 insert into user_table (id, name, email, password, type) values
- (1, 'admin', 'admin@csumb.edu', '$2a$10$8cjz47bjbR4Mn8GMg9IZx.vyjhLXR/SKKMSZ9.mP9vpMu0ssKi8GW' , 'ADMIN'),
- (2, 'sam', 'sam@csumb.edu', '$2a$10$B3E9IWa9fCy1SaMzfg1czu312d0xRAk1OU2sw5WOE7hs.SsLqGE9O', 'STUDENT'),
- (3, 'ted', 'ted@csumb.edu', '$2a$10$YU83ETxvPriw/t2Kd2wO8u8LoKRtl9auX2MsUAtNIIQuKROBvltdy', 'INSTRUCTOR');
+ (1, 'admin', 'admin@csumb.edu', '$2a$10$IYTgKSbzbKuxCJ3c/Avts.KnU0Et.gsNS2XsJ3XwST1ULaSx4.HYa', 'ADMIN'),
+ (2, 'sam', 'sam@csumb.edu', '$2a$10$OR1BfBomJdpSFLVxzdDQTOCZCeyjoUgcTAr8aDLvk1fQmlvb0UTf.', 'STUDENT'),
+ (3, 'ted', 'ted@csumb.edu', '$2a$10$Op2mZVSzZEt4Vjcq1UMPpO7dKTcpvBkS7892dm4oCCNhKiaiA9Cb6', 'INSTRUCTOR');
 
 
 insert into course values
