@@ -17,19 +17,20 @@ public class GradeController {
     private final AssignmentRepository assignmentRepository;
     private final GradeRepository gradeRepository;
 
-    public GradeController (
+    public GradeController(
             AssignmentRepository assignmentRepository,
             GradeRepository gradeRepository
     ) {
         this.assignmentRepository = assignmentRepository;
         this.gradeRepository = gradeRepository;
     }
+
     @PreAuthorize("hasAuthority('SCOPE_ROLE_INSTRUCTOR')")
     @GetMapping("/assignments/{assignmentId}/grades")
     public List<GradeDTO> getAssignmentGrades(@PathVariable("assignmentId") int assignmentId, Principal principal) {
-		Assignment assignment = assignmentRepository.findById(assignmentId).orElse(null);
+        Assignment assignment = assignmentRepository.findById(assignmentId).orElse(null);
         // If assignment is null throw HttpStatus.NOT_FOUND error
-        if (assignment == null){
+        if (assignment == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Assignment not found");
         }
         // Check that the Section of the assignment belongs to the logged in instructor
@@ -73,11 +74,12 @@ public class GradeController {
     @PutMapping("/grades")
     @PreAuthorize("hasAuthority('SCOPE_ROLE_INSTRUCTOR')")
     public void updateGrades(@Valid @RequestBody List<GradeDTO> dtoList, Principal principal) {
-		// for each GradeDTO
-        for (GradeDTO dto : dtoList){
+        List<Grade> validateGrades = new ArrayList<>();
+        // for each GradeDTO
+        for (GradeDTO dto : dtoList) {
             Grade grade = gradeRepository.findById(dto.gradeId()).orElse(null);
             // If grade is null throw error
-            if (grade == null){
+            if (grade == null) {
                 throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Grade not found");
             }
             // check that the logged in instructor is the owner of the section
@@ -87,6 +89,10 @@ public class GradeController {
             }
             // update the assignment score
             grade.setScore(dto.score());
+            validateGrades.add(grade);
+        }
+        // save the updated grades to the database
+        for (Grade grade : validateGrades) {
             gradeRepository.save(grade);
         }
     }
