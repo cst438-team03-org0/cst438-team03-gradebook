@@ -54,6 +54,7 @@ public class EnrollmentControllerUnitTest {
         Section section = sectionRepository.findById(1).orElseThrow(() -> new RuntimeException("Section not found"));
 
         Enrollment e = new Enrollment();
+        e.setEnrollmentId(1);
         e.setStudent(student);
         e.setSection(section);
         e.setGrade(null);
@@ -82,9 +83,12 @@ public class EnrollmentControllerUnitTest {
                 .exchange()
                 .expectStatus().isOk()
                 .expectBody()
-                .jsonPath("$[0].studentEmail").isEqualTo("sam@csumb.edu")
+                .jsonPath("$[0].email").isEqualTo("sam@csumb.edu")
                 .jsonPath("$[0].courseId").isEqualTo("cst489")
                 .jsonPath("$[0].sectionNo").isEqualTo(1);
+        
+        
+        
     }
 
     @Test
