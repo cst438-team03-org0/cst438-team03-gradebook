@@ -10,9 +10,9 @@ insert into term (term_id, tyear, semester, add_date, add_deadline, drop_deadlin
   (1, 'admin', 'admin@csumb.edu', '$2a$10$IYTgKSbzbKuxCJ3c/Avts.KnU0Et.gsNS2XsJ3XwST1ULaSx4.HYa', 'ADMIN'),                                
   (2, 'sam', 'sam@csumb.edu', '$2a$10$OR1BfBomJdpSFLVxzdDQTOCZCeyjoUgcTAr8aDLvk1fQmlvb0UTf.', 'STUDENT'),                                  
   (3, 'ted', 'ted@csumb.edu', '$2a$10$Op2mZVSzZEt4Vjcq1UMPpO7dKTcpvBkS7892dm4oCCNhKiaiA9Cb6', 'INSTRUCTOR'),                               
-  (4, 'sama', 'sama@csumb.edu', '$2a$10$Hto1KWnTD1VJ5wFWh183e..wKsKjOowuAv8xRV7vRsCvakXfZ5G6q', 'STUDENT'),                                
-  (5, 'samb', 'samb@csumb.edu', '$2a$10$Bo7lDQruXV/cqiybOAQQA.Txox2K.4GrCQj1hvQpUufOwQLxypDPS', 'STUDENT'),                                
-  (6, 'samc', 'samc@csumb.edu', '$2a$10$B9TZR5QZ9baRluQaULA3/uQbMQ8qaqjPQvDQ4iFDRUnSj/JxP/lXa', 'STUDENT');                                
+  (4, 'sama', 'sama@csumb.edu', '$2a$10$Mx2OIyNF4h4yf4xGX5lGQ.ObTErVFwuvNWXsv3qRCRzpKWwtbBdMC', 'STUDENT'),
+  (5, 'samb', 'samb@csumb.edu', '$2a$10$6NlCmQtyygm0rLaVOcbkpOAxRH.N/Szry.L5Kxi0srTJKShcERx/6', 'STUDENT'),
+  (6, 'samc', 'samc@csumb.edu', '$2a$10$OkbQFRLqxVDPrK4KcVtHv.U2ftDCJlTs/IDJmUNkiPJPi.xcgxWaS', 'STUDENT');                                
                                                                                                                                            
   insert into course values                                                                                                                
   ('cst336', 'Internet Programming', 4),                                                                                                   
