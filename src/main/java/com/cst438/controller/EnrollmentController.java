@@ -86,7 +86,7 @@ public class EnrollmentController {
             enrollmentRepository.save(enrollment);
 
         //    send message to Registrar service for grade update
-            registrar.sendMessage("grade", dto);
+            registrar.sendMessage("updateEnrollment", dto);
         }      
     }
 }

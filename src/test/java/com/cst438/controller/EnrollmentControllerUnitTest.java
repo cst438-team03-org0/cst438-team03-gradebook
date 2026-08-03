@@ -126,7 +126,7 @@ public class EnrollmentControllerUnitTest {
         
         assertEquals("A", updatedEnrollment.getGrade());
 
-        verify(registrar).sendMessage("grade", dto);
+        verify(registrar).sendMessage("updateEnrollment", dto);
                                                 
     }
 }
